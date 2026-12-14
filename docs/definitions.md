@@ -2,6 +2,8 @@
 
 An operator has one definition, a TOML file named after it: `oracle.toml` gives the geofeed `oracle.csv`. The name is made of lowercase letters, digits and hyphens.
 
+The definitions are in the [`operators`](../operators) directory of this repository and are built into the binary.
+
 ```toml
 asn = [8069, 8075]
 extract = '.values[] | select(.name | startswith("AzureCloud.")) | .properties | {region, prefix: .addressPrefixes[]}'
@@ -64,3 +66,15 @@ A region the operator adds later is in neither `regions` nor `skip`. Its prefixe
 ## AS numbers
 
 A derived geofeed is not referenced from the registry, so geoip-builder treats it as an unanchored geofeed: it keeps an entry only when one of the ASes in `asn` announces it. `geoip-builder build` logs the origins it saw for the entries it dropped, which is how to find an AS missing from the list.
+
+## Adding an operator
+
+Open a pull request that adds its definition to `operators`. When a pull request changes that directory, the CI generates every geofeed from the operators' files, so a definition that cannot be read or gives no prefix fails before the merge.
+
+The definition takes effect with the next release. The [geofeeds](https://github.com/opengeoip/geofeeds) repository runs the latest release every day.
+
+A released binary can also read the definitions from a directory, to try one without building:
+
+```sh
+geofeed-builder generate --definitions operators --output-dir feeds
+```

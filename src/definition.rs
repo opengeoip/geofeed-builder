@@ -10,6 +10,7 @@ use serde::Deserialize;
 use crate::extract;
 
 const MAX_CITY: usize = 100;
+const PACKAGED: &[(&str, &str)] = include!(concat!(env!("OUT_DIR"), "/operators.rs"));
 
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -69,13 +70,13 @@ pub fn parse(name: &str, text: &str) -> Result<Definition> {
     Ok(definition)
 }
 
-pub fn load(path: &Path) -> Result<Definition> {
+fn load(path: &Path) -> Result<Definition> {
     let name = name(path)?;
     let text = fs::read_to_string(path)?;
     parse(&name, &text)
 }
 
-pub fn list(dir: &Path) -> Result<Vec<PathBuf>> {
+fn list(dir: &Path) -> Result<Vec<PathBuf>> {
     let mut paths = Vec::new();
     for entry in fs::read_dir(dir).with_context(|| format!("reading {}", dir.display()))? {
         let path = entry?.path();
@@ -88,6 +89,26 @@ pub fn list(dir: &Path) -> Result<Vec<PathBuf>> {
     }
     paths.sort();
     Ok(paths)
+}
+
+pub fn all(dir: Option<&Path>) -> Result<Vec<(String, Result<Definition>)>> {
+    let Some(dir) = dir else {
+        return Ok(PACKAGED
+            .iter()
+            .map(|(name, text)| (name.to_string(), parse(name, text)))
+            .collect());
+    };
+    Ok(list(dir)?
+        .into_iter()
+        .map(|path| {
+            let name = path
+                .file_stem()
+                .unwrap_or_default()
+                .to_string_lossy()
+                .into_owned();
+            (name, load(&path))
+        })
+        .collect())
 }
 
 impl Definition {
@@ -239,6 +260,20 @@ uk-london-1 = { country = "GB" }
             name(Path::new("operators/oracle-cloud.toml")).unwrap(),
             "oracle-cloud"
         );
+    }
+
+    #[test]
+    fn packages_valid_definitions() {
+        let packaged = all(None).unwrap();
+        assert!(!packaged.is_empty());
+        for (operator, definition) in packaged {
+            assert_eq!(
+                name(Path::new(&format!("{operator}.toml"))).unwrap(),
+                operator
+            );
+            let definition = definition.unwrap_or_else(|error| panic!("{operator}: {error:#}"));
+            assert_eq!(definition.name, operator);
+        }
     }
 
     #[test]

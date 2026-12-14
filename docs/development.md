@@ -11,7 +11,7 @@ cargo clippy --all-targets
 cargo fmt --check
 ```
 
-The tests need no network: they serve the range files from a local HTTP server.
+The tests need no network: they serve the range files from a local HTTP server. One of them reads every definition of `operators`.
 
 The code has no comments: explanations live in these documents.
 
@@ -21,20 +21,22 @@ The code has no comments: explanations live in these documents.
 |---|---|
 | `main` | the `geofeed-builder` command and its arguments |
 | `generate` | the `generate` and `check` commands, the index and the report |
-| `definition` | reads and validates a definition |
+| `definition` | reads and validates the definitions, built in or from a directory |
 | `source` | downloads the range file, through the page that links to it when there is one |
 | `extract` | runs the jq filter |
 | `feed` | writes the geofeed and reads it back |
+
+`build.rs` lists the files of `operators` so that they are built into the binary.
 
 ## Contributing
 
 Every change goes through a pull request, merged by squash. The pull request title becomes the commit message and follows [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`…, `!` for a breaking change): versions and the changelog are derived from it.
 
-The operator definitions are not in this repository. They live in the `operators` directory of [geofeeds](https://github.com/opengeoip/geofeeds), whose workflow runs this tool every day.
+The operator definitions are in `operators`. Adding one needs no code, see [Definitions](definitions.md). The workflow of [geofeeds](https://github.com/opengeoip/geofeeds) runs the latest release every day, so a definition reaches it once it is released.
 
 ## CI
 
-On every pull request: formatting, Clippy with warnings as errors, tests, a check with Rust 1.88, a static musl build and the pull request title. `CI result` is the single required check.
+On every pull request: formatting, Clippy with warnings as errors, tests, a check with Rust 1.88, a static musl build and the pull request title. When a pull request changes `operators`, a job also generates the geofeeds from the operators' files. `CI result` is the single required check.
 
 ## Releases
 
