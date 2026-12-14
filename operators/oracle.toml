@@ -1,0 +1,65 @@
+asn = [14544, 31898]
+extract = '.regions[] | {region, prefix: .cidrs[].cidr}'
+
+[source]
+url = "https://docs.oracle.com/en-us/iaas/tools/public_ip_ranges.json"
+
+[regions]
+af-casablanca-1 = { country = "MA", city = "Casablanca" }
+af-johannesburg-1 = { country = "ZA", city = "Johannesburg" }
+ap-batam-1 = { country = "ID", city = "Batam" }
+ap-chuncheon-1 = { country = "KR", city = "Chuncheon" }
+ap-delhi-1 = { country = "IN" }
+ap-hyderabad-1 = { country = "IN", city = "Hyderabad" }
+ap-kulai-1 = { country = "MY" }
+ap-kulai-2 = { country = "MY", city = "Kulai" }
+ap-melbourne-1 = { country = "AU", city = "Melbourne" }
+ap-mumbai-1 = { country = "IN", city = "Mumbai" }
+ap-osaka-1 = { country = "JP", city = "Osaka" }
+ap-seoul-1 = { country = "KR", city = "Seoul" }
+ap-singapore-1 = { country = "SG", city = "Singapore" }
+ap-singapore-2 = { country = "SG", city = "Singapore" }
+ap-sydney-1 = { country = "AU", city = "Sydney" }
+ap-tokyo-1 = { country = "JP", city = "Tokyo" }
+ca-montreal-1 = { country = "CA", city = "Montreal" }
+ca-toronto-1 = { country = "CA", city = "Toronto" }
+eu-amsterdam-1 = { country = "NL", city = "Amsterdam" }
+eu-dublin-3 = { country = "IE" }
+eu-frankfurt-1 = { country = "DE", city = "Frankfurt" }
+eu-jovanovac-1 = { country = "RS", city = "Jovanovac" }
+eu-madrid-1 = { country = "ES", city = "Madrid" }
+eu-madrid-3 = { country = "ES", city = "Madrid" }
+eu-marseille-1 = { country = "FR", city = "Marseille" }
+eu-milan-1 = { country = "IT", city = "Milan" }
+eu-paris-1 = { country = "FR", city = "Paris" }
+eu-stockholm-1 = { country = "SE", city = "Stockholm" }
+eu-turin-1 = { country = "IT", city = "Turin" }
+eu-zurich-1 = { country = "CH", city = "Zurich" }
+il-jerusalem-1 = { country = "IL", city = "Jerusalem" }
+me-abudhabi-1 = { country = "AE", city = "Abu Dhabi" }
+me-dubai-1 = { country = "AE", city = "Dubai" }
+me-jeddah-1 = { country = "SA", city = "Jeddah" }
+me-riyadh-1 = { country = "SA", city = "Riyadh" }
+mx-monterrey-1 = { country = "MX", city = "Monterrey" }
+mx-queretaro-1 = { country = "MX", city = "Queretaro" }
+sa-bogota-1 = { country = "CO", city = "Bogota" }
+sa-riodejaneiro-2 = { country = "BR" }
+sa-santiago-1 = { country = "CL", city = "Santiago" }
+sa-saopaulo-1 = { country = "BR", city = "Sao Paulo" }
+sa-valparaiso-1 = { country = "CL", city = "Valparaiso" }
+sa-vinhedo-1 = { country = "BR", city = "Vinhedo" }
+uk-cardiff-1 = { country = "GB", city = "Newport" }
+uk-london-1 = { country = "GB", city = "London" }
+us-abilene-1 = { country = "US" }
+us-ashburn-1 = { country = "US", region = "US-VA", city = "Ashburn" }
+us-boardman-1 = { country = "US" }
+us-chicago-1 = { country = "US", region = "US-IL", city = "Chicago" }
+us-dallas-1 = { country = "US" }
+us-desmoines-1 = { country = "US" }
+us-lenexa-1 = { country = "US" }
+us-phoenix-1 = { country = "US", region = "US-AZ", city = "Phoenix" }
+us-quincy-1 = { country = "US" }
+us-saltlake-2 = { country = "US" }
+us-sanantonio-1 = { country = "US" }
+us-sanjose-1 = { country = "US", region = "US-CA", city = "San Jose" }
+us-shawnee-1 = { country = "US" }

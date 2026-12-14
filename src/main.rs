@@ -26,10 +26,10 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
-    #[command(about = "Write the geofeed of every operator definition")]
+    #[command(about = "Write the geofeed of every operator")]
     Generate {
-        #[arg(default_value = "operators")]
-        operators: PathBuf,
+        #[arg(long)]
+        definitions: Option<PathBuf>,
         #[arg(long, default_value = "feeds")]
         output_dir: PathBuf,
         #[arg(long, default_value = "data")]
@@ -43,22 +43,22 @@ enum Command {
     },
     #[command(about = "Check the operator definitions without downloading anything")]
     Check {
-        #[arg(default_value = "operators")]
-        operators: PathBuf,
+        #[arg(long)]
+        definitions: Option<PathBuf>,
     },
 }
 
 fn run(command: Command) -> Result<bool> {
     match command {
         Command::Generate {
-            operators,
+            definitions,
             output_dir,
             data_dir,
             base_url,
             max_shrink,
             report,
         } => generate::run(&generate::Options {
-            operators,
+            definitions,
             output_dir,
             data_dir,
             base_url,
@@ -66,7 +66,7 @@ fn run(command: Command) -> Result<bool> {
             report,
             retries: RETRIES.to_vec(),
         }),
-        Command::Check { operators } => generate::check(&operators),
+        Command::Check { definitions } => generate::check(definitions.as_deref()),
     }
 }
 

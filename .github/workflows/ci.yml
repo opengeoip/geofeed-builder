@@ -74,6 +74,23 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends musl-tools
       - run: cargo build --release --locked --target x86_64-unknown-linux-musl
 
+  operators:
+    name: Operator definitions
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Generate the feeds when the definitions change
+        run: |
+          git fetch --quiet --depth 1 "https://github.com/${GITHUB_REPOSITORY}.git" "${GITHUB_BASE_REF}"
+          if git diff --quiet FETCH_HEAD HEAD -- operators; then
+            exit 0
+          fi
+          rustup toolchain install stable --profile minimal && rustup default stable
+          cargo run --locked -- generate --output-dir "${RUNNER_TEMP}/feeds" --data-dir "${RUNNER_TEMP}/data"
+
   pr-title:
     name: Pull request title
     if: github.event_name == 'pull_request'
@@ -94,6 +111,7 @@ jobs:
       - test
       - msrv
       - static
+      - operators
       - pr-title
     runs-on: ubuntu-26.04
     steps:

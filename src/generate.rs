@@ -18,7 +18,7 @@ const MAX_LISTED: usize = 20;
 const MAX_LINE: usize = 1000;
 
 pub struct Options {
-    pub operators: PathBuf,
+    pub definitions: Option<PathBuf>,
     pub output_dir: PathBuf,
     pub data_dir: PathBuf,
     pub base_url: Option<String>,
@@ -116,7 +116,7 @@ fn prune(dir: &Path, names: &BTreeSet<String>) -> Result<()> {
 }
 
 pub fn run(options: &Options) -> Result<bool> {
-    let paths = definition::list(&options.operators)?;
+    let definitions = definition::all(options.definitions.as_deref())?;
     fs::create_dir_all(&options.output_dir)
         .with_context(|| format!("creating {}", options.output_dir.display()))?;
     let fetcher = Fetcher::with_options(
@@ -132,10 +132,9 @@ pub fn run(options: &Options) -> Result<bool> {
     let mut report = String::new();
     let mut index = String::from("url,asn\n");
     let mut names = BTreeSet::new();
-    for path in &paths {
-        let name = stem(path);
+    for (name, definition) in definitions {
         names.insert(name.clone());
-        let result = definition::load(path).and_then(|definition| {
+        let result = definition.and_then(|definition| {
             let generated = generate(&fetcher, &definition, options);
             if let Some(base) = &options.base_url
                 && options.output_dir.join(format!("{name}.csv")).exists()
@@ -195,13 +194,12 @@ pub fn run(options: &Options) -> Result<bool> {
     Ok(complete)
 }
 
-pub fn check(operators: &Path) -> Result<bool> {
+pub fn check(definitions: Option<&Path>) -> Result<bool> {
     let mut valid = true;
-    for path in definition::list(operators)? {
-        match definition::load(&path) {
+    for (name, definition) in definition::all(definitions)? {
+        match definition {
             Ok(definition) => eprintln!(
-                "{}: {} regions, AS {}",
-                definition.name,
+                "{name}: {} regions, AS {}",
                 definition.regions.len(),
                 definition
                     .asn
@@ -212,7 +210,7 @@ pub fn check(operators: &Path) -> Result<bool> {
             ),
             Err(error) => {
                 valid = false;
-                eprintln!("{}: {error:#}", path.display());
+                eprintln!("{name}: {error:#}");
             }
         }
     }
@@ -313,7 +311,7 @@ mod tests {
 
         fn options(&self) -> Options {
             Options {
-                operators: self.dir.path().join("operators"),
+                definitions: Some(self.dir.path().join("operators")),
                 output_dir: self.dir.path().join("feeds"),
                 data_dir: self.dir.path().join("data"),
                 base_url: Some("https://feeds.example/geofeeds/".to_string()),
@@ -525,13 +523,14 @@ mod tests {
         let fixture = Fixture::new();
         fixture.define_direct("valid");
         let operators = fixture.dir.path().join("operators");
-        assert!(check(&operators).unwrap());
+        assert!(check(Some(&operators)).unwrap());
         fixture.define(
             "invalid",
             "url = \"http://ranges.example/\"",
             "london = { country = \"GB\" }",
         );
-        assert!(!check(&operators).unwrap());
-        assert!(check(&fixture.dir.path().join("missing")).is_err());
+        assert!(!check(Some(&operators)).unwrap());
+        assert!(check(Some(&fixture.dir.path().join("missing"))).is_err());
+        assert!(check(None).unwrap());
     }
 }

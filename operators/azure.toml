@@ -1,0 +1,87 @@
+asn = [8069, 8075]
+extract = '.values[] | select(.name | startswith("AzureCloud.")) | .properties | {region, prefix: .addressPrefixes[]}'
+# Microsoft does not document where these regions are.
+skip = ["northeurope2", "southeastasia3"]
+
+[source]
+url = "https://www.microsoft.com/en-us/download/details.aspx?id=56519"
+link = 'https://download\.microsoft\.com/download/[^"]+/ServiceTags_Public_[0-9]+\.json'
+
+[regions]
+australiacentral = { country = "AU" }
+australiacentral2 = { country = "AU" }
+australiaeast = { country = "AU" }
+australiasoutheast = { country = "AU" }
+austriaeast = { country = "AT" }
+belgiumcentral = { country = "BE" }
+brazilne = { country = "BR" }
+brazilse = { country = "BR" }
+brazilsouth = { country = "BR" }
+canadacentral = { country = "CA" }
+canadaeast = { country = "CA" }
+centralfrance = { country = "FR" }
+centralindia = { country = "IN" }
+centralus = { country = "US" }
+centraluseuap = { country = "US" }
+chilec = { country = "CL" }
+denmarkeast = { country = "DK" }
+eastasia = { country = "HK" }
+eastus = { country = "US" }
+eastus2 = { country = "US" }
+eastus2euap = { country = "US" }
+eastus3 = { country = "US" }
+germanyn = { country = "DE" }
+germanywc = { country = "DE" }
+indiasouthcentral = { country = "IN" }
+indonesiacentral = { country = "ID" }
+israelcentral = { country = "IL" }
+israelnorthwest = { country = "IL" }
+italynorth = { country = "IT" }
+japaneast = { country = "JP" }
+japanwest = { country = "JP" }
+jioindiacentral = { country = "IN" }
+jioindiawest = { country = "IN" }
+koreacentral = { country = "KR" }
+koreasouth = { country = "KR" }
+malaysiasouth = { country = "MY" }
+malaysiawest = { country = "MY" }
+mexicocentral = { country = "MX" }
+newzealandnorth = { country = "NZ" }
+northcentralus = { country = "US" }
+northeastus5 = { country = "US" }
+northeurope = { country = "IE" }
+norwaye = { country = "NO" }
+norwayw = { country = "NO" }
+polandcentral = { country = "PL" }
+qatarcentral = { country = "QA" }
+saudiarabiaeast = { country = "SA" }
+southafricanorth = { country = "ZA" }
+southafricawest = { country = "ZA" }
+southcentralus = { country = "US" }
+southcentralus2 = { country = "US" }
+southeastasia = { country = "SG" }
+southeastus = { country = "US" }
+southeastus3 = { country = "US" }
+southeastus5 = { country = "US" }
+southfrance = { country = "FR" }
+southindia = { country = "IN" }
+southwestus = { country = "US" }
+spaincentral = { country = "ES" }
+swedencentral = { country = "SE" }
+swedensouth = { country = "SE" }
+switzerlandn = { country = "CH" }
+switzerlandw = { country = "CH" }
+taiwannorth = { country = "TW" }
+taiwannorthwest = { country = "TW" }
+uaecentral = { country = "AE" }
+uaenorth = { country = "AE" }
+uksouth = { country = "GB" }
+ukwest = { country = "GB" }
+usstagec = { country = "US" }
+usstagee = { country = "US" }
+westcentralus = { country = "US" }
+westeurope = { country = "NL" }
+westindia = { country = "IN" }
+westus = { country = "US" }
+westus2 = { country = "US" }
+westus3 = { country = "US" }

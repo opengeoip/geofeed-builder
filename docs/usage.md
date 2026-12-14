@@ -3,14 +3,14 @@
 ## generate
 
 ```sh
-geofeed-builder generate [OPERATORS] [OPTIONS]
+geofeed-builder generate [OPTIONS]
 ```
 
-Writes one geofeed per definition found in `OPERATORS`.
+Writes one geofeed per [definition](definitions.md).
 
-| Argument | Default | Role |
+| Option | Default | Role |
 |---|---|---|
-| `OPERATORS` | `operators` | the directory of the [definitions](definitions.md) |
+| `--definitions` | the built-in definitions | a directory of definitions to use in their place |
 | `--output-dir` | `feeds` | where the geofeeds are written |
 | `--data-dir` | `data` | the cache of the downloaded files |
 | `--base-url` | none | the public URL of the output directory, which makes the run write `index.csv` |
@@ -49,7 +49,7 @@ With `--base-url`, the run writes `index.csv` in the output directory, in the fo
 
 ```
 url,asn
-https://raw.githubusercontent.com/opengeoip/geofeeds/feeds/oracle.csv,14544 31898
+https://raw.githubusercontent.com/opengeoip/geofeeds/main/operators/oracle.csv,14544 31898
 ```
 
 It has a row for each definition whose geofeed is in the output directory, including an operator that failed in this run and keeps its earlier file.
@@ -72,7 +72,7 @@ The file is empty when nothing needs attention, so a workflow can open an issue 
 ## check
 
 ```sh
-geofeed-builder check [OPERATORS]
+geofeed-builder check [--definitions DIR]
 ```
 
 Reads every definition without downloading anything, and ends with status 1 when one is invalid. It checks the file name, the fields, the country and region codes, the `https` URL, the pattern of `source.link` and the syntax of the jq filter. A city that could not be written in a geofeed is refused too: no comma, quote, `#`, `<` or `>`, and 100 characters at most.
