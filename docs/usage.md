@@ -49,7 +49,7 @@ With `--base-url`, the run writes `index.csv` in the output directory, in the fo
 
 ```
 url,asn
-https://raw.githubusercontent.com/opengeoip/geofeeds/main/operators/oracle.csv,14544 31898
+https://raw.githubusercontent.com/opengeoip/geofeeds/main/feeds/oracle.csv,14544 31898
 ```
 
 It has a row for each definition whose geofeed is in the output directory, including an operator that failed in this run and keeps its earlier file.
