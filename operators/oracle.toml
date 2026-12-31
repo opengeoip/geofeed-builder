@@ -8,6 +8,7 @@ url = "https://docs.oracle.com/en-us/iaas/tools/public_ip_ranges.json"
 af-casablanca-1 = { country = "MA", city = "Casablanca" }
 af-johannesburg-1 = { country = "ZA", city = "Johannesburg" }
 ap-batam-1 = { country = "ID", city = "Batam" }
+ap-chennai-1 = { country = "IN" }
 ap-chuncheon-1 = { country = "KR", city = "Chuncheon" }
 ap-delhi-1 = { country = "IN" }
 ap-hyderabad-1 = { country = "IN", city = "Hyderabad" }
@@ -16,6 +17,7 @@ ap-kulai-2 = { country = "MY", city = "Kulai" }
 ap-melbourne-1 = { country = "AU", city = "Melbourne" }
 ap-mumbai-1 = { country = "IN", city = "Mumbai" }
 ap-osaka-1 = { country = "JP", city = "Osaka" }
+ap-pathumthani-2 = { country = "TH" }
 ap-seoul-1 = { country = "KR", city = "Seoul" }
 ap-singapore-1 = { country = "SG", city = "Singapore" }
 ap-singapore-2 = { country = "SG", city = "Singapore" }
@@ -54,6 +56,7 @@ us-abilene-1 = { country = "US" }
 us-ashburn-1 = { country = "US", region = "US-VA", city = "Ashburn" }
 us-boardman-1 = { country = "US" }
 us-chicago-1 = { country = "US", region = "US-IL", city = "Chicago" }
+us-columbus-1 = { country = "US" }
 us-dallas-1 = { country = "US" }
 us-desmoines-1 = { country = "US" }
 us-lenexa-1 = { country = "US" }
